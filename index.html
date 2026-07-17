@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dale Carnegie | ERP Architecture & Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        :root {
+            --bg-main: #0B0D10;
+            --bg-dark: #111418;
+            --steel-gray: #2B3138;
+            --text-main: #FFFFFF;
+            --text-secondary: #C8CDD3;
+            --accent: #FF8C00;
+            --warm-light: #FFC857;
+
+            --font-heading: 'Sora', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 12rem 0;
+            position: relative;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 3rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-main);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--warm-light);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 140, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--steel-gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+            transform: translateY(-3px);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 1.5rem 5%;
+            background-color: rgba(11, 13, 16, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(43, 49, 56, 0.5);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 110%;
+            background: url('https://images.unsplash.com/photo-1580983538354-94a37651fcfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            z-index: -2;
+            transform: scale(1.05);
+            animation: slowZoom 20s infinite alternate linear;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--bg-main) 0%, rgba(11, 13, 16, 0.85) 40%, rgba(11, 13, 16, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .hero-light {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 200, 87, 0.12) 0%, rgba(11, 13, 16, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1.2s forwards 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        .hero-role {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-supporting {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 4rem;
+            left: 5%;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards 2s;
+        }
+
+        .scroll-line {
+            width: 80px;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            animation: scrollLine 2.5s infinite ease-in-out;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--steel-gray);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 8rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            min-height: 700px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(1.1);
+            transition: transform 1.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h2 {
+            margin-bottom: 3rem;
+        }
+
+        .about-content p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+        }
+
+        /* Expertise Section */
+        .expertise {
+            background-color: var(--bg-main);
+        }
+
+        .expertise .container>h2 {
+            max-width: 900px;
+            margin-bottom: 6rem;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .expertise-card {
+            padding: 4rem 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: linear-gradient(145deg, rgba(17, 20, 24, 0.4) 0%, rgba(11, 13, 16, 0) 100%);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: linear-gradient(145deg, rgba(17, 20, 24, 0.8) 0%, rgba(11, 13, 16, 0) 100%);
+        }
+
+        .expertise-icon {
+            color: var(--accent);
+            margin-bottom: 3rem;
+            width: 40px;
+            height: 40px;
+            stroke-width: 1.5;
+        }
+
+        .expertise-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .expertise-card p {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            padding: 0;
+            background-color: var(--bg-dark);
+        }
+
+        .case-studies-header {
+            padding: 12rem 5% 6rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .case-study-wrap {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 8rem 0;
+        }
+
+        .case-study-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -2;
+        }
+
+        .case-study-wrap:hover .case-study-bg {
+            transform: scale(1.05);
+        }
+
+        .case-study-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(11, 13, 16, 0.98) 0%, rgba(11, 13, 16, 0.85) 50%, rgba(11, 13, 16, 0.4) 100%);
+            z-index: -1;
+        }
+
+        .case-study-wrap:nth-child(even) .case-study-overlay {
+            background: linear-gradient(to left, rgba(11, 13, 16, 0.98) 0%, rgba(11, 13, 16, 0.85) 50%, rgba(11, 13, 16, 0.4) 100%);
+        }
+
+        .case-study-content {
+            display: flex;
+            gap: 4rem;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .case-study-wrap:nth-child(even) .case-study-content {
+            flex-direction: row-reverse;
+        }
+
+        .case-study-number {
+            font-family: var(--font-heading);
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 0.8;
+            letter-spacing: -5px;
+        }
+
+        .case-study-info {
+            max-width: 800px;
+            padding-top: 1rem;
+        }
+
+        .case-study-info h3 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .case-study-desc {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .case-study-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .case-study-details h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .case-study-details p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .case-study-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .case-study-tech span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.2rem;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .case-study-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .case-study-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .case-study-link i {
+            transition: transform 0.4s ease;
+        }
+
+        .case-study-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .case-study-link:hover i {
+            transform: translate(5px, 5px);
+        }
+
+        /* Experience Timeline */
+        .experience {
+            background-color: var(--bg-main);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 6rem;
+            max-width: 1100px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 6rem;
+            margin-bottom: 6rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 10px;
+            left: -5px;
+            width: 11px;
+            height: 11px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 10px var(--bg-main);
+        }
+
+        .timeline-year {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .timeline-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .timeline-content h4 {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 5rem;
+            margin-top: 6rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-tag {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            color: var(--text-main);
+        }
+
+        .skill-tag:hover::before {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--bg-main);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+            margin-top: 6rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .contact-info p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .contact-icon {
+            color: var(--accent);
+            width: 28px;
+            height: 28px;
+            stroke-width: 1.5;
+        }
+
+        .contact-details h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-details a,
+        .contact-details p {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            background: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+            padding: 1rem 0;
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 5%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* Loading Screen */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader-text {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.8), transparent);
+            animation: loadingScan 1.5s infinite;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scrollLine {
+            0% {
+                left: -100%;
+            }
+
+            50% {
+                left: 100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        @keyframes slowZoom {
+            0% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes loadingScan {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 500px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .case-study-content,
+            .case-study-wrap:nth-child(even) .case-study-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .case-study-number {
+                font-size: 8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 8rem 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(11, 13, 16, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+                letter-spacing: -2px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-dot {
+                left: -5px;
+            }
+
+            .timeline-item {
+                padding-left: 3rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-text">Initializing Enterprise Architecture</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">DALE<span>.</span></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Profile</a></li>
+            <li><a href="#expertise">Domains</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Case Studies</a></li>
+            
+            <li><a href="#skills">Capabilities</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <i data-feather="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Chapter 1: Who I Am (Hero Section) -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-light"></div>
+
+        <div class="container hero-content">
+            <h1 class="hero-title">Dale Carnegie</h1>
+            <h2 class="hero-role">ERP Architecture & ERP Operations</h2>
+            <p class="hero-supporting">Designing Enterprise Systems for Manufacturing, Supply Chain, and Business
+                Operations.</p>
+            <p class="hero-desc">Passionate about designing integrated ERP solutions that improve procurement, inventory
+                management, production planning, sales operations, accounting, finance, and enterprise business
+                processes.</p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">View Case Studies</a>
+                <a href="#contact" class="btn btn-secondary">Initiate Contact</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Chapter 2: Why ERP (About Me) -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-image reveal">
+                <!-- Premium industrial portrait or corporate meeting room/factory -->
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80"
+                    alt="Enterprise Business Process Analysis">
+            </div>
+            <div class="about-content reveal">
+                <span class="section-subtitle">Operational Philosophy</span>
+                <h2>Connecting Business Processes with Enterprise Technology.</h2>
+                <p>Enterprise operations require a structural understanding of how business units interlock. My focus is
+                    on business process analysis, enterprise architecture, and ERP digitalization to dismantle
+                    operational silos within multinational manufacturing and logistics organizations.</p>
+                <p>By prioritizing operational improvement and cross-functional collaboration over mere software
+                    implementation, I design and oversee integrated supply chain and manufacturing systems that drive
+                    measurable digital transformation and enterprise-scale operational excellence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 3: Business Process Expertise (Expertise) -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <span class="section-subtitle">Business Domains</span>
+            <h2 class="reveal">Enterprise Process Ecosystem</h2>
+
+            <div class="expertise-grid">
+                <div class="expertise-card reveal">
+                    <i data-feather="grid" class="expertise-icon"></i>
+                    <h3>ERP Architecture & Operations</h3>
+                    <p>Designing comprehensive ERP blueprints, executing master data management strategies, and
+                        overseeing business reporting and process integration.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <i data-feather="settings" class="expertise-icon"></i>
+                    <h3>Manufacturing Operations</h3>
+                    <p>Aligning production planning, shop floor workflows, and resource allocation to optimize
+                        manufacturing execution and minimize operational downtime.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <i data-feather="truck" class="expertise-icon"></i>
+                    <h3>Supply Chain Management</h3>
+                    <p>Streamlining procurement pipelines, inventory management, and warehouse operations for advanced
+                        enterprise supply chain visibility.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <i data-feather="bar-chart-2" class="expertise-icon"></i>
+                    <h3>Finance & Sales Operations</h3>
+                    <p>Integrating accounting information systems and sales operations into the core ERP to guarantee
+                        accurate financial forecasting and cost analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 4: Professional Experience (Timeline) -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <span class="section-subtitle">Operational History</span>
+            <h2 class="reveal">Professional Trajectory</h2>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">June 2026 - Present</div>
+                    <div class="timeline-content">
+                        <h3>ERP Digitalization</h3>
+                        <h4>PT. Bio Pilar Utama • Kota Serang</h4>
+                        <p>Spearheaded the architecture and business process design for an ERP system, defining
+                            workflows across 6 integrated modules. Designed modules including Purchasing, Inventory,
+                            Production, Sales, Master Data, and Project Reports. Collaborated with cross-functional
+                            teams to translate business requirements into scalable system workflows.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">January 2026 - June 2026</div>
+                    <div class="timeline-content">
+                        <h3>Assistant Practicum SAP SCM500</h3>
+                        <h4>Telkom University • Jakarta</h4>
+                        <p>Guided students in using SAP to understand end-to-end procurement business processes and
+                            integration with MM & FI. Helped ~80% of students understand procurement process flows,
+                            purchasing documents, and SAP implementation. Developed supplementary teaching materials
+                            simplifying complex SAP MM concepts for 100+ students.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">January 2026 - February 2026</div>
+                    <div class="timeline-content">
+                        <h3>ERP Operation Support</h3>
+                        <h4>PT. Esensi Solusi Buana • Tangerang</h4>
+                        <p>Supported end-to-end ERP operations across 5 core business functions: Purchasing, Inventory,
+                            Sales & Distribution, Accounting, and Finance. Assisted in real-world ERP operational
+                            projects and business process execution. Gained hands-on experience with enterprise business
+                            processes and effective ERP system utilization.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">July 2023 - August 2024</div>
+                    <div class="timeline-content">
+                        <h3>Data Entry & Admission Support</h3>
+                        <h4>Yayasan Mutiara Ilmu • Kota Serang</h4>
+                        <p>Performed accurate data entry, verification, and validation of new student registration
+                            records. Handled 90% of the PPDB admission flow, covering registration, document
+                            verification, applicant support, and admission tracking.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">Undergraduated 2024</div>
+                    <div class="timeline-content">
+                        <h3>Bachelor of System Information</h3>
+                        <h4>Telkom University • Jakarta</h4>
+                        <p>GPA: 3.70/4.00. Built a strong academic foundation in business process analysis, enterprise
+                            systems, and information technology architecture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 5: Industrial Projects (Case Studies) -->
+    <section class="case-studies" id="projects">
+        <div class="case-studies-header container">
+            <span class="section-subtitle">Enterprise Transformation</span>
+            <h2 class="reveal">Industrial Case Studies</h2>
+        </div>
+
+        <!-- Case Study 01 -->
+        <div class="case-study-wrap reveal">
+            <!-- Refinery at night / blue hour -->
+            <div class="case-study-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1542385151-efd9000785a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+            </div>
+            <div class="case-study-overlay"></div>
+            <div class="container case-study-content">
+                <div class="case-study-number">01</div>
+                <div class="case-study-info">
+                    <h3>Bio Pilar ERP Development</h3>
+                    <p class="case-study-desc">Enterprise Resource Planning Development</p>
+
+                    <div class="case-study-details">
+                        <div>
+                            <h4>Business Objectives</h4>
+                            <p>To support end-to-end business operations across 5 operational departments by analyzing
+                                and translating business requirements into functional workflows.</p>
+                        </div>
+                        <div>
+                            <h4>Solution Design</h4>
+                            <p>Designed centralized database structures and business logic. Developed 6 integrated ERP
+                                modules ensuring seamless module integration and efficient business processes.</p>
+                        </div>
+                        <div>
+                            <h4>Expected Business Benefits</h4>
+                            <p>Improved data consistency, reporting accuracy, and operational visibility across
+                                interconnected modules.</p>
+                        </div>
+                    </div>
+
+                    <div class="case-study-tech">
+                        <span>ERP Modules:</span>
+                        <span>Purchasing</span>
+                        <span>Production</span>
+                        <span>Inventory</span>
+                        <span>Sales</span>
+                        <span>Master Data</span>
+                        <span>Project Reports</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Study 02 -->
+        <div class="case-study-wrap reveal">
+            <!-- Heavy manufacturing / steel plant -->
+            <div class="case-study-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+            </div>
+            <div class="case-study-overlay"></div>
+            <div class="container case-study-content">
+                <div class="case-study-number">02</div>
+                <div class="case-study-info">
+                    <h3>Nexa ERP System</h3>
+                    <p class="case-study-desc">ERP System For Suppliers</p>
+
+                    <div class="case-study-details">
+                        <div>
+                            <h4>Operational Objectives</h4>
+                            <p>To ensure timely delivery and alignment with business objectives for supplier operations
+                                through an end-to-end web-based ERP system.</p>
+                        </div>
+                        <div>
+                            <h4>Solution Design</h4>
+                            <p>Designed business workflows and functional requirements for core ERP modules.
+                                Collaborated with developers to define system features, database structures, and module
+                                integration.</p>
+                        </div>
+                        <div>
+                            <h4>Business Benefits</h4>
+                            <p>Ensured seamless data flow across the ERP platform, enabling integrated supplier
+                                operations.</p>
+                        </div>
+                    </div>
+
+                    <div class="case-study-tech">
+                        <span>ERP Modules:</span>
+                        <span>Purchasing</span>
+                        <span>Inventory</span>
+                        <span>Sales</span>
+                        <span>Human Resources</span>
+                        <span>Master Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 6: Technical Capabilities (Skills) -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <span class="section-subtitle">Technical Capabilities</span>
+            <h2 class="reveal">Enterprise Toolset</h2>
+
+            <div class="skills-container">
+                <div class="skill-category reveal">
+                    <h3>Business Process Domains</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Business Process Modeling (BPMN)</span>
+                        <span class="skill-tag">Enterprise Architecture Design</span>
+                        <span class="skill-tag">Master Data Management (MDM)</span>
+                        <span class="skill-tag">Cross-functional Integration</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h3>ERP Modules</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Materials Management & Procurement</span>
+                        <span class="skill-tag">Production Planning & Execution</span>
+                        <span class="skill-tag">Sales & Distribution Operations</span>
+                        <span class="skill-tag">Financial & Cost Accounting</span>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h3>Supporting Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SAP / Odoo Implementations</span>
+                        <span class="skill-tag">Relational Databases (PostgreSQL/Oracle)</span>
+                        <span class="skill-tag">Enterprise Service Bus (ESB)</span>
+                        <span class="skill-tag">Business Intelligence & Reporting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 7: Future Vision / Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <span class="section-subtitle">Future Vision</span>
+            <h2 class="reveal">Initiate Connection</h2>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <p>Open for leadership roles in ERP Architecture, ERP Operations, and Enterprise Digital
+                        Transformation within the global manufacturing and heavy industry sectors.</p>
+
+                    <div class="contact-item" style="margin-top: 2rem;">
+                        <i data-feather="mail" class="contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>Direct Email</h4>
+                            <a href="mailto:dalecarnegiestudent@gmail.com">dalecarnegiestudent@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i data-feather="linkedin" class="contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>Professional Network</h4>
+                            <a href="https://www.linkedin.com/in/dale-carnegie-115602333/">https://www.linkedin.com/in/dale-carnegie-115602333/</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i data-feather="globe" class="contact-icon"></i>
+                        <div class="contact-details">
+                            <h4>Global Operations</h4>
+                            <p>Available for strategic enterprise assignments.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <form action="#" method="POST" id="form">
+                        <div class="form-group">
+                            <label for="name">Name & Organization</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Corporate Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Transformation Scope</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Business Objectives</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Transmit Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="font-size: 1.2rem;">DALE CARNEGIE<span>.</span></div>
+            <p class="footer-text">&copy; 2026 Dale Carnegie. Enterprise Systems & ERP Operations.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Loader Removal
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 800);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = navLinks.classList.contains('active') ? 'x' : 'menu';
+            menuBtn.innerHTML = `<i data-feather="${icon}"></i>`;
+            feather.replace();
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = `<i data-feather="menu"></i>`;
+                feather.replace();
+            });
+        });
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Navigation Link Highlighting
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 4)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
